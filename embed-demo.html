@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finance this purchase — Zool Capital × Kings of Neon</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 80% -10%, rgba(255, 62, 181, 0.08), transparent 60%),
+        radial-gradient(900px 500px at -10% 110%, rgba(32, 253, 226, 0.08), transparent 60%),
+        #12032A;
+      color: #F0EFF1;
+      min-height: 100vh;
+    }
+
+    .page-wrapper {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+
+    /* ─── Logo Bar ─── */
+    .logo-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #FF3EB5, #920FFE);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 0 24px rgba(255, 62, 181, 0.35);
+    }
+
+    .logo-text {
+      font-size: 20px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 0.02em;
+    }
+
+    .logo-text span {
+      color: #FF3EB5;
+    }
+
+    /* ─── Hero ─── */
+    .hero-intro {
+      margin-bottom: 40px;
+    }
+
+    .hero-intro h1 {
+      font-family: 'Impact', 'Arial Narrow', sans-serif;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+      color: #FFFFFF;
+    }
+
+    .hero-intro p {
+      font-size: 16px;
+      color: #858585;
+      line-height: 1.6;
+      max-width: 640px;
+    }
+
+    .hero-intro strong {
+      color: #FF3EB5;
+      font-weight: 700;
+    }
+
+    /* ─── Quote Card ─── */
+    .quote-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 32px;
+    }
+
+    .quote-card h3 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #858585;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .quote-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 14px;
+    }
+
+    .quote-row:last-child {
+      border-bottom: none;
+      padding-top: 16px;
+      margin-top: 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .quote-row .label {
+      color: #858585;
+    }
+
+    .quote-row .value {
+      color: #F0EFF1;
+      font-weight: 600;
+    }
+
+    .quote-row:last-child .value {
+      color: #FF3EB5;
+    }
+
+    /* ─── Widget Container ─── */
+    .widget-section {
+      margin-bottom: 32px;
+    }
+
+    /* ─── Footer ─── */
+    .footer {
+      text-align: center;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12px;
+      color: #858585;
+    }
+
+    .footer a {
+      color: #FF3EB5;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 62, 181, 0.3);
+      padding-bottom: 1px;
+    }
+
+    .footer a:hover {
+      color: #20FDE2;
+      border-bottom-color: #20FDE2;
+    }
+
+    @media (max-width: 860px) {
+      .page-wrapper {
+        padding: 24px 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-wrapper">
+
+    <!-- Header -->
+    <div class="logo-bar">
+      <div class="logo-icon">👑</div>
+      <div class="logo-text">Kings of <span>Neon</span></div>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero-intro">
+      <h1>Custom Signage Quote</h1>
+      <p>
+        Thank you for choosing Kings of Neon for your custom signage project.
+        Below is your quote for <strong>$50,000</strong>.
+        Apply for financing directly on this page — approval in as little as 24 hours.
+      </p>
+    </div>
+
+    <!-- Quote breakdown -->
+    <div class="quote-card">
+      <h3>Quote Summary</h3>
+      <div class="quote-row">
+        <span class="label">Custom Neon Sign — Large (2m × 0.8m)</span>
+        <span class="value">$35,000</span>
+      </div>
+      <div class="quote-row">
+        <span class="label">Installation & Wiring</span>
+        <span class="value">$8,000</span>
+      </div>
+      <div class="quote-row">
+        <span class="label">Design & Prototyping</span>
+        <span class="value">$7,000</span>
+      </div>
+      <div class="quote-row">
+        <span class="label">Total</span>
+        <span class="value">$50,000</span>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- ZOOL FINANCE WIDGET — Embedded via script  -->
+    <!-- ========================================== -->
+    <div class="widget-section">
+      <iframe src="./widget-template.html?amount=50000&asset=Custom+Neon+Signage&partner=Kings+of+Neon" width="100%"
+        height="1200" frameborder="0" style="border: none; overflow: hidden; border-radius: 28px;"
+        allowtransparency="true">
+      </iframe>
+    </div>
+    <!-- ========================================== -->
+
+    <!-- Footer -->
+    <div class="footer">
+      © 2026 Kings of Neon · Financing by <a href="#">Zool Capital</a>
+    </div>
+
+  </div>
+</body>
+
+</html>
+

@@ -1,0 +1,257 @@
+================================================================================
+  ZOOL CAPITAL — FINANCE WIDGET
+  Integration Guide v2.0
+================================================================================
+
+1. WHAT'S IN THIS FOLDER
+================================================================================
+
+  widget-template.html     — KoN quoting page template (~1.9MB, has fonts embedded)
+  zool-template-widget.js  — Widget logic: calculations, modal, form, API (16KB)
+  embed-demo.html          — Working demo: embed the widget via iframe
+
+  zool-finance-form.js     — Legacy standalone form widget (not used in v2)
+  widget.html              — Legacy widget loader (not used in v2)
+  GUIDE.txt                — This file
+
+
+2. HOW IT WORKS (Architecture)
+================================================================================
+
+  ┌─ Partner Website (e.g. Kings of Neon) ─────────────────────────┐
+  │                                                                 │
+  │  <iframe src="widget-template.html?amount=50000&...">          │
+  │    ┌─ widget-template.html ─────────────────────────────────┐  │
+  │    │  1. Bundler renders the KoN template (fonts, design)   │  │
+  │    │  2. replaceWith hook injects zool-template-widget.js   │  │
+  │    │  3. Widget reads URL params (?amount...)               │  │
+  │    │  4. Makes term cards, frequency switcher interactive   │  │
+  │    │  5. On form submit → EmailJS                           │  │
+  │    └────────────────────────────────────────────────────────┘  │
+  └─────────────────────────────────────────────────────────────────┘
+
+
+3. QUICK START — EMBED THE WIDGET
+================================================================================
+
+  Option A: LOCAL (same website)
+  ──────────────────────────────
+  Copy widget-template.html + zool-template-widget.js to your site.
+  Both files MUST be in the same directory.
+
+  Then add this iframe:
+
+    <iframe
+      src="./widget-template.html?amount=50000&asset=Custom+Neon+Signage&partner=Kings+of+Neon"
+      width="100%" height="1200" frameborder="0"
+      style="border:none;overflow:hidden;border-radius:28px;"
+      allowtransparency="true">
+    </iframe>
+
+
+  Option B: GITHUB PAGES (recommended for cross-site embed)
+  ──────────────────────────────────────────────────────────
+  Host via GitHub Pages — files are served from:
+
+    https://quocviet130403.github.io/zool-capital-test/demo_project1/widget-template.html
+
+  Embed from ANY website:
+
+    <iframe
+      src="https://quocviet130403.github.io/zool-capital-test/demo_project1/widget-template.html?amount=50000&asset=Custom+Neon+Signage&partner=Kings+of+Neon"
+      width="100%" height="1200" frameborder="0"
+      style="border:none;overflow:hidden;border-radius:28px;"
+      allowtransparency="true">
+    </iframe>
+
+
+4. URL PARAMETERS
+================================================================================
+
+  All configuration is done via URL query parameters in the iframe src.
+
+  ─────────────────────────────────────────────────────────────────────
+  Parameter         Description                     Default
+  ─────────────────────────────────────────────────────────────────────
+  amount            Finance amount ($)              52000
+  asset             Asset being financed            (empty)
+  partner           Partner company name            (empty)
+
+  webhook_url       Custom API webhook URL          /api/webhook/partial-lead
+  emailjs_service   EmailJS service ID              service_51kh3gu
+  emailjs_template  EmailJS template ID             template_0eqxwha
+  emailjs_key       EmailJS public key              FaXZ-sMV7ox6NRPLT
+  name              Pre-fill customer name          (empty)
+  email             Pre-fill email                  (empty)
+  phone             Pre-fill phone                  (empty)
+  company           Pre-fill company                (empty)
+  address           Pre-fill address                (empty)
+  ─────────────────────────────────────────────────────────────────────
+
+  EXAMPLE with all params:
+
+    widget-template.html?amount=50000
+      &asset=Custom+Neon+Signage
+      &partner=Kings+of+Neon
+
+      &email=john@example.com
+      &name=John+Doe
+
+
+5. CALCULATION FORMULA
+================================================================================
+
+  Repayment per period:
+    Weekly:      amount / (months × 4.33)
+    Fortnightly: amount / (months × 4.33 / 2)
+    Monthly:     amount / months
+
+  Total payable:
+    total = amount × (1 + 0.025 × months)
+
+  Interest rate: 2.5% per month (simple interest)
+
+  EXAMPLE ($50,000):
+  ─────────────────────────────────────────────────────────────────────
+  Term         Weekly       Fortnightly   Monthly      Total
+  ─────────────────────────────────────────────────────────────────────
+  6 months     $1,925       $3,849        $8,333       $57,500
+  12 months    $962         $1,925        $4,167       $65,000
+  18 months    $642         $1,283        $2,778       $72,500
+  ─────────────────────────────────────────────────────────────────────
+
+  To change the interest rate, edit line 47 in:
+    project1/frontend/src/widget/template-injector.js
+  Then rebuild (see section 9).
+
+
+
+
+
+7. EMAIL NOTIFICATION (EmailJS)
+================================================================================
+
+  When a customer submits the FINAL step (Step 3), an email is sent
+  via EmailJS.
+
+  DEFAULT EMAILJS CONFIG:
+    Service ID:   service_51kh3gu
+    Template ID:  template_0eqxwha
+    Public Key:   FaXZ-sMV7ox6NRPLT
+
+  TO OVERRIDE: Pass different credentials via URL params:
+
+    widget-template.html?...&emailjs_service=service_xxx
+      &emailjs_template=template_xxx
+      &emailjs_key=your_public_key
+
+  EMAIL TEMPLATE VARIABLES:
+  ─────────────────────────────────────────────────────────────────────
+  Variable              Example Value
+  ─────────────────────────────────────────────────────────────────────
+  {{customer_name}}     John Doe
+  {{company_name}}      Kings of Neon
+  {{email}}             john@example.com
+  {{phone}}             0400 123 456
+  {{loan_amount}}       50000
+  {{asset}}             Custom Neon Signage
+  {{address}}           123 George St, Sydney NSW 2000
+  {{time_in_business}}  1 – 3 Years
+  {{selected_term}}     12
+  {{selected_frequency}} weekly
+  {{timestamp}}         2026-05-13T02:30:00.000Z
+  ─────────────────────────────────────────────────────────────────────
+
+
+8. MULTI-STEP APPLICATION FORM
+================================================================================
+
+  The form has 3 steps:
+
+  STEP 1 — Your Quote
+    - Quote Amount ($) ← pre-filled from ?amount=
+    - Email Address
+
+  STEP 2 — Business Details
+    - Full Name
+    - Company Name
+    - Business Address
+    - Asset to be Financed ← pre-filled from ?asset=
+
+  STEP 3 — Contact Information
+    - Phone Number
+    - Time in Business (dropdown: Under 1 Year / 1-3 Years / Over 3 Years)
+
+  Final "Submit Application" sends to EmailJS + Webhook.
+
+
+9. REBUILD THE WIDGET (for developers)
+================================================================================
+
+  If you modify the source code (template-injector.js, api.js, etc.),
+  you need to rebuild:
+
+  Step 1: Navigate to the frontend directory
+    cd project1/frontend
+
+  Step 2: Build
+    npx vite build --config vite.template.config.js
+
+  Step 3: Copy the output
+    cp dist-template/zool-template-widget.js ../../demo_project1/
+
+  Step 4: Push to GitHub (for GitHub Pages)
+    git add . && git commit -m "rebuild widget" && git push
+
+  SOURCE FILES:
+  ─────────────────────────────────────────────────────────────────────
+  File                                    Purpose
+  ─────────────────────────────────────────────────────────────────────
+  src/widget/template-injector.js         Main widget logic, form, calcs
+  src/widget/api.js                       EmailJS + webhook
+  src/widget/storage.js                   Local draft saving
+  src/widget/zool-template-widget.js      Entry point (IIFE wrapper)
+  vite.template.config.js                 Build config
+  ─────────────────────────────────────────────────────────────────────
+
+
+10. TROUBLESHOOTING
+================================================================================
+
+  WIDGET DOESN'T APPEAR:
+    → Check browser console for errors
+    → Ensure zool-template-widget.js is in the SAME directory as
+      widget-template.html
+    → The template takes ~1 second to render (bundler + 800ms delay)
+
+
+
+  EMAIL NOT SENDING:
+    → EmailJS only sends on FINAL submit (Step 3), not partial saves
+    → Check that EmailJS credentials are correct
+    → Check browser console for "[Zool] Email notification sent"
+
+  NUMBERS NOT UPDATING WHEN SWITCHING FREQUENCY:
+    → The widget strips the template's built-in event listeners
+    → If the template was changed, rebuild the widget (section 9)
+
+  CONSOLE MESSAGES REFERENCE:
+  ─────────────────────────────────────────────────────────────────────
+  Message                                       Meaning
+  ─────────────────────────────────────────────────────────────────────
+
+  [Zool] Email notification sent successfully   ✅ Email sent OK
+  [Zool] EmailJS not configured                 ⚠ Missing credentials
+  ─────────────────────────────────────────────────────────────────────
+
+
+11. FUTURE: SWITCHING TO PORTAL API
+================================================================================
+
+  When the real Zool Capital Portal API endpoint is available,
+  add a webhook_url parameter:
+
+    widget-template.html?...&webhook_url=https://portal.zoolcapital.com.au/api/applications
+
+  The widget will POST form data as JSON to that URL.
+  Email will continue working alongside the API.

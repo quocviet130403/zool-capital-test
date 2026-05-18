@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zool Finance Widget</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: transparent;
+      font-family: 'Poppins', system-ui, sans-serif;
+    }
+  </style>
+</head>
+
+<body>
+  <script>
+    // Read all URL params and set them as data-* attributes on the script tag
+    const params = new URLSearchParams(window.location.search);
+    const script = document.createElement('script');
+    script.src = './zool-finance-form.js';
+
+    // Map URL params to data-* attributes
+    const paramMap = {
+      'amount': 'data-amount',
+      'asset': 'data-asset',
+      'partner': 'data-partner',
+      'webhook_url': 'data-webhook-url',
+      'submit_url': 'data-submit-url',
+      'emailjs_service': 'data-emailjs-service',
+      'emailjs_template': 'data-emailjs-template',
+      'emailjs_key': 'data-emailjs-key',
+      'container': 'data-container',
+      'name': 'data-name',
+      'email': 'data-email',
+      'phone': 'data-phone',
+      'company': 'data-company-name',
+      'address': 'data-address',
+    };
+
+    for (const [param, attr] of Object.entries(paramMap)) {
+      const val = params.get(param);
+      if (val) script.setAttribute(attr, val);
+    }
+
+    document.body.appendChild(script);
+  </script>
+</body>
+
+</html>
